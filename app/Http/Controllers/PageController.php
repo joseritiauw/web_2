@@ -23,8 +23,12 @@ class PageController extends Controller
         return view('pages.layanan');
     }
 
-    public function artikel()
+    public function artikel(Request $request)
     {
+        $page = $request->query('page', 1);
+        if ($page == 2) {
+            return view('pages.artikel-page2');
+        }
         return view('pages.artikel');
     }
 
@@ -36,9 +40,11 @@ class PageController extends Controller
     public function handleContactForm(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
+            'nama' => 'required|string|max:255', 
             'email' => 'required|email',
-            'message' => 'required|string',
+            'organisasi' => 'nullable|string|max:255',
+            'telepon' => 'nullable|string|max:20',   
+            'pesan' => 'required|string',          
             'g-recaptcha-response' => 'required',
         ]);
 
